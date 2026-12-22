@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neel Amru — Handmade Pipe Cleaner Flowers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FFF6F2;
+    --bg-soft: #FFEDE8;
+    --card: #FFFFFF;
+    --wine: #7A1F3D;
+    --wine-deep: #5C1730;
+    --rose: #E0567A;
+    --rose-soft: #F6A7BE;
+    --gold: #D9A441;
+    --green: #4C7A55;
+    --ink: #4A3037;
+    --ink-soft: #8A6B72;
+    --line: #F0D9D2;
+    --paid: #4C7A55;
+    --unpaid: #C1693B;
+    --radius-lg: 26px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 14px 34px -18px rgba(122,31,61,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4{
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    margin: 0;
+    font-weight: 600;
+  }
+  .script{
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+  }
+  a{color:inherit;}
+  button{font-family:'Poppins', sans-serif; cursor:pointer;}
+  ::selection{ background: var(--rose-soft); color: var(--wine-deep); }
+
+  /* ---------- Top brand bar ---------- */
+  .brandbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 24px;
+    background: rgba(255,246,242,0.9);
+    backdrop-filter: blur(8px);
+    position: sticky; top:0; z-index: 50;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand .mark{ font-size: 26px; }
+  .brand-name{ font-size: 20px; letter-spacing:0.3px; }
+  .view-switch{
+    display:flex; background: var(--bg-soft); border-radius: 999px; padding:4px; gap:2px;
+    border: 1px solid var(--line);
+  }
+  .view-switch button{
+    border:none; background:transparent; padding:8px 16px; border-radius:999px;
+    font-size:13px; font-weight:600; color: var(--ink-soft); transition: all .25s ease;
+  }
+  .view-switch button.active{ background: var(--wine); color:#fff; box-shadow: var(--shadow); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    padding: 56px 24px 40px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero .ribbon{
+    display:inline-block; background: var(--wine); color:#fff; font-size:12px;
+    letter-spacing:1.2px; padding:7px 18px; border-radius:999px; margin-bottom:18px;
+    font-weight:600;
+  }
+  .hero h1{ font-size: clamp(34px,6vw,54px); line-height:1.05; }
+  .hero .tagline{ font-family:'Dancing Script',cursive; font-size: clamp(22px,3.4vw,30px); color: var(--rose); margin-top:6px; }
+  .hero p.sub{ max-width: 460px; margin: 16px auto 0; color: var(--ink-soft); font-size:14.5px; line-height:1.6; }
+  .petal{
+    position:absolute; top:-40px; font-size: 22px; opacity:0.55;
+    animation: fall linear infinite;
+    pointer-events:none;
+  }
+  @keyframes fall{
+    to{ transform: translateY(560px) rotate(320deg); opacity:0; }
+  }
+  .hero-cta{
+    margin-top: 24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+  }
+  .btn{
+    border:none; border-radius: 999px; padding: 13px 24px; font-size:14px; font-weight:600;
+    display:inline-flex; align-items:center; gap:8px; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:active{ transform: scale(0.97); }
+  .btn-primary{ background: var(--wine); color:#fff; box-shadow: var(--shadow); }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-whatsapp{ background: #25D366; color:#fff; }
+  .btn-whatsapp:hover{ transform: translateY(-2px); }
+  .btn-ghost{ background: transparent; border: 1.5px solid var(--wine); color: var(--wine); }
+  .btn-ghost:hover{ background: var(--bg-soft); }
+
+  /* ---------- Tabs ---------- */
+  .tabs{
+    display:flex; justify-content:center; gap:8px; padding: 4px 20px 20px; flex-wrap:wrap;
+  }
+  .tab-btn{
+    background: var(--card); border:1px solid var(--line); color: var(--ink-soft);
+    padding: 10px 18px; border-radius: 999px; font-size:13.5px; font-weight:600;
+    transition: all .2s ease;
+  }
+  .tab-btn.active{ background: var(--rose); border-color: var(--rose); color:#fff; }
+
+  .view{ max-width: 1080px; margin: 0 auto; padding: 0 20px 90px; }
+  .hidden{ display:none !important; }
+
+  /* ---------- Category nav (shop) ---------- */
+  .cat-nav{ display:flex; gap:10px; overflow-x:auto; padding: 4px 2px 22px; scrollbar-width:none; }
+  .cat-nav::-webkit-scrollbar{ display:none; }
+  .cat-chip{
+    flex: 0 0 auto; background:var(--card); border:1px solid var(--line); padding:9px 16px;
+    border-radius: var(--radius-sm); font-size:13px; font-weight:600; color:var(--ink-soft); white-space:nowrap;
+  }
+  .cat-chip.active{ background: var(--wine); border-color:var(--wine); color:#fff; }
+
+  .cat-title{ font-size: 22px; margin-bottom:4px; }
+  .cat-desc{ color:var(--ink-soft); font-size:13px; margin-bottom:18px; }
+
+  .grid{ display:grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  .card{
+    background: var(--card); border-radius: var(--radius-md); border:1px solid var(--line);
+    padding: 16px 14px 14px; text-align:center; transition: transform .2s ease, box-shadow .2s ease;
+    position:relative;
+  }
+  .card:hover{ transform: translateY(-4px); box-shadow: var(--shadow); }
+  .card .flower{ font-size: 42px; margin-bottom: 8px; display:block; }
+  .card .name{ font-weight:600; font-size:14px; color:var(--wine-deep); }
+  .card .price{ color: var(--rose); font-weight:700; font-size:15px; margin-top:4px; }
+  .card .addbtn{
+    margin-top:10px; width:100%; background: var(--bg-soft); border:1px solid var(--line);
+    color: var(--wine); border-radius: var(--radius-sm); padding: 8px; font-size:12.5px; font-weight:700;
+    transition: background .2s ease;
+  }
+  .card .addbtn:hover{ background: var(--rose); border-color:var(--rose); color:#fff; }
+  .card .qty-row{ margin-top:10px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .qty-row button{ background: var(--wine); color:#fff; border:none; width:26px; height:26px; border-radius:50%; font-size:14px; line-height:1;}
+  .qty-row span{ font-weight:700; min-width:16px; }
+  .custom-card{
+    background: linear-gradient(135deg, var(--rose-soft), var(--gold));
+    color:#fff; grid-column: span 1;
+  }
+  .custom-card .name, .custom-card .price{ color:#fff; }
+  .custom-card .addbtn{ background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.5); color:#fff; }
+
+  /* ---------- Floating cart button ---------- */
+  .cart-fab{
+    position: fixed; right: 20px; bottom: 20px; z-index: 60;
+    background: var(--wine); color:#fff; border:none; border-radius: 999px;
+    padding: 15px 20px; display:flex; align-items:center; gap:10px; box-shadow: var(--shadow);
+    font-weight:700; font-size:14px;
+  }
+  .cart-fab .badge{
+    background: var(--gold); color:#fff; border-radius:999px; padding:2px 8px; font-size:12px;
+  }
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{
+    position: fixed; inset:0; background: rgba(74,48,55,0.35); z-index: 70;
+    opacity:0; pointer-events:none; transition: opacity .25s ease;
+  }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+  .drawer{
+    position: fixed; top:0; right:0; height:100%; width: min(400px,92vw);
+    background: var(--bg); z-index: 80; transform: translateX(100%);
+    transition: transform .3s cubic-bezier(.4,0,.2,1); display:flex; flex-direction:column;
+    box-shadow: -12px 0 40px rgba(0,0,0,0.15);
+  }
+  .drawer.show{ transform: translateX(0); }
+  .drawer-head{ padding:20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .drawer-head button{ background:none; border:none; font-size:20px; color: var(--wine); }
+  .drawer-body{ flex:1; overflow-y:auto; padding: 16px 20px; }
+  .cart-item{ display:flex; gap:10px; align-items:center; padding: 10px 0; border-bottom:1px dashed var(--line); }
+  .cart-item .fl{ font-size:26px; }
+  .cart-item .info{ flex:1; }
+  .cart-item .info .n{ font-weight:600; font-size:13.5px; }
+  .cart-item .info .p{ color:var(--ink-soft); font-size:12px; }
+  .cart-item .rm{ background:none; border:none; color:var(--unpaid); font-size:13px; }
+  .drawer-foot{ padding: 18px 20px 24px; border-top:1px solid var(--line); }
+  .drawer-foot .total-row{ display:flex; justify-content:space-between; font-weight:700; color:var(--wine); font-size:17px; margin-bottom:14px;}
+  .empty-note{ text-align:center; color: var(--ink-soft); font-size:13.5px; padding: 40px 10px; }
+
+  /* ---------- Modal ---------- */
+  .modal{
+    position: fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center;
+    background: rgba(74,48,55,0.4); opacity:0; pointer-events:none; transition: opacity .25s ease; padding:16px;
+  }
+  .modal.show{ opacity:1; pointer-events:auto; }
+  .modal-box{
+    background: var(--card); border-radius: var(--radius-lg); padding: 26px; max-width: 420px; width:100%;
+    transform: translateY(14px); transition: transform .25s ease; max-height:88vh; overflow-y:auto;
+  }
+  .modal.show .modal-box{ transform: translateY(0); }
+  .modal-box h3{ margin-bottom: 4px; }
+  .modal-box .sub{ color:var(--ink-soft); font-size:12.5px; margin-bottom:18px; }
+  .field{ margin-bottom: 14px; }
+  .field label{ font-size:12.5px; font-weight:600; color: var(--wine-deep); display:block; margin-bottom:5px; }
+  .field input, .field textarea, .field select{
+    width:100%; border:1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px;
+    font-family:'Poppins',sans-serif; font-size:13.5px; background: var(--bg);
+  }
+  .field textarea{ resize: vertical; min-height:60px; }
+  .modal-actions{ display:flex; gap:10px; margin-top: 18px; }
+  .modal-actions .btn{ flex:1; justify-content:center; }
+  .star-pick{ display:flex; gap:6px; font-size:26px; }
+  .star-pick span{ cursor:pointer; color: var(--line); transition:color .15s ease; }
+  .star-pick span.on{ color: var(--gold); }
+
+  /* ---------- Orders / tracking ---------- */
+  .order-card{
+    background: var(--card); border:1px solid var(--line); border-radius: var(--radius-md);
+    padding: 18px; margin-bottom:16px;
+  }
+  .order-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+  .order-id{ font-size:12px; color: var(--ink-soft); }
+  .order-date{ font-size:11.5px; color: var(--ink-soft); }
+  .badge{
+    padding: 5px 12px; border-radius:999px; font-size:11.5px; font-weight:700; white-space:nowrap;
+  }
+  .badge-pending{ background:#FCE9D8; color:#B36B2A; }
+  .badge-confirmed{ background:#E3EAFB; color:#3457B2; }
+  .badge-crafting{ background:#F3E4F9; color:#8B3FA6; }
+  .badge-ready{ background:#DFF3E5; color:#2C7A45; }
+  .badge-delivered{ background:#DDF3E1; color:#1F6B32; }
+  .badge-paid{ background:#DFF3E5; color: var(--paid); }
+  .badge-unpaid{ background:#FBE3D6; color: var(--unpaid); }
+
+  .timeline{ display:flex; margin: 16px 0 8px; }
+  .tl-step{ flex:1; text-align:center; position:relative; }
+  .tl-step .dot{
+    width:16px; height:16px; border-radius:50%; background: var(--line); margin: 0 auto 6px;
+    position:relative; z-index:2; transition: background .4s ease;
+  }
+  .tl-step.done .dot{ background: var(--rose); }
+  .tl-step:not(:last-child)::after{
+    content:''; position:absolute; top:7px; left:50%; width:100%; height:2px; background: var(--line); z-index:1;
+  }
+  .tl-step.done:not(:last-child)::after{ background: var(--rose); }
+  .tl-step .lbl{ font-size: 9.5px; color: var(--ink-soft); font-weight:600; }
+  .tl-step.done .lbl{ color: var(--wine-deep); }
+
+  .order-items{ font-size:12.5px; color: var(--ink-soft); margin-top:10px; line-height:1.7; }
+  .order-bottom{ display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); }
+  .order-total{ font-weight:700; color: var(--wine); font-size:16px; }
+  .mini-btn{ background: var(--bg-soft); border:1px solid var(--line); color: var(--wine); border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; }
+
+  /* ---------- Reviews ---------- */
+  .review-summary{ display:flex; align-items:center; gap:14px; background: var(--card); border:1px solid var(--line); border-radius: var(--radius-md); padding: 18px; margin-bottom: 18px; }
+  .review-summary .big{ font-family:'Playfair Display',serif; font-size:36px; color: var(--wine); }
+  .review-summary .stars{ color: var(--gold); font-size:16px; }
+  .review-card{ background: var(--card); border:1px solid var(--line); border-radius: var(--radius-md); padding:16px; margin-bottom:12px; }
+  .review-card .top{ display:flex; justify-content:space-between; }
+  .review-card .name{ font-weight:700; color:var(--wine-deep); font-size:13.5px; }
+  .review-card .stars{ color: var(--gold); font-size:13px; }
+  .review-card .text{ font-size:13px; color: var(--ink); margin-top:6px; line-height:1.6; }
+  .review-card .meta{ font-size:11px; color:var(--ink-soft); margin-top:6px; }
+
+  /* ---------- Maker view ---------- */
+  .pin-gate{ max-width:360px; margin: 60px auto; text-align:center; }
+  .pin-gate .field input{ text-align:center; letter-spacing:6px; font-size:20px; }
+  .stat-row{ display:grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin-bottom: 22px; }
+  .stat-card{ background: var(--card); border:1px solid var(--line); border-radius: var(--radius-md); padding:16px; text-align:center; }
+  .stat-card .num{ font-family:'Playfair Display',serif; font-size:26px; color: var(--wine); }
+  .stat-card .lbl{ font-size:11px; color: var(--ink-soft); font-weight:600; }
+  .maker-order{ background: var(--card); border:1px solid var(--line); border-radius: var(--radius-md); padding:16px; margin-bottom: 14px; }
+  .maker-order .head{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .maker-order .cust{ font-size:13.5px; font-weight:700; color:var(--wine-deep); }
+  .maker-order .contact{ font-size:11.5px; color: var(--ink-soft); }
+  .maker-controls{ display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .maker-controls select{ border:1px solid var(--line); border-radius: var(--radius-sm); padding:8px 10px; font-size:12.5px; font-family:'Poppins',sans-serif; background: var(--bg); }
+  .pay-toggle{ border:none; border-radius: 999px; padding: 8px 16px; font-size:12px; font-weight:700; }
+  .pay-toggle.unpaid{ background:#FBE3D6; color: var(--unpaid); }
+  .pay-toggle.paid{ background:#DFF3E5; color: var(--paid); }
+  .maker-empty, .empty-note{ text-align:center; color: var(--ink-soft); padding: 50px 10px; font-size:14px; }
+
+  footer{ text-align:center; padding: 30px 20px 50px; color: var(--ink-soft); font-size:12px; }
+  footer .heart{ color: var(--rose); }
+
+  @media (max-width:480px){
+    .brand-name{ display:none; }
+    .grid{ grid-template-columns: repeat(2,1fr); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .petal{ animation: none; display:none; }
+    *{ transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brandbar">
+  <div class="brand">
+    <span class="mark">🌷</span>
+    <span class="brand-name">Neel Amru</span>
+  </div>
+  <div class="view-switch">
+    <button id="btnCustomerView" class="active">Shop</button>
+    <button id="btnMakerView">Flower Maker</button>
+  </div>
+</div>
+
+<!-- ================= CUSTOMER VIEW ================= -->
+<div id="customerView">
+
+  <div class="hero" id="heroSection">
+    <div class="ribbon">Handmade with love, made to bloom</div>
+    <h1>Neel Amru</h1>
+    <div class="tagline script">Handmade Pipe Cleaner Flowers</div>
+    <p class="sub">Every stem is bent, twisted and shaped by hand — flowers that never wilt, made for the people you love.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="scrollToTabs()">Browse the menu</button>
+      <a class="btn btn-whatsapp" href="https://wa.me/919441051088" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="tabs" id="mainTabs">
+    <button class="tab-btn active" data-tab="shop">Shop</button>
+    <button class="tab-btn" data-tab="orders">My Orders</button>
+    <button class="tab-btn" data-tab="reviews">Reviews</button>
+  </div>
+
+  <div class="view">
+    <!-- SHOP TAB -->
+    <div id="tab-shop">
+      <div class="cat-nav" id="catNav"></div>
+      <div id="catTitleWrap">
+        <div class="cat-title" id="catTitle"></div>
+        <div class="cat-desc" id="catDesc"></div>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div id="tab-orders" class="hidden">
+      <div id="ordersWrap"></div>
+    </div>
+
+    <!-- REVIEWS TAB -->
+    <div id="tab-reviews" class="hidden">
+      <div id="reviewsWrap"></div>
+    </div>
+  </div>
+
+  <footer>Made with <span class="heart">♥</span> in India · 9441051088 · neelamruofficial@gmail.com</footer>
+</div>
+
+<!-- ================= MAKER VIEW ================= -->
+<div id="makerView" class="hidden">
+  <div class="view" style="padding-top:30px;">
+    <div id="pinGateWrap"></div>
+    <div id="makerDashboard" class="hidden">
+      <h2 style="margin-bottom:18px;">Maker Dashboard</h2>
+      <div class="stat-row" id="statRow"></div>
+      <div class="tabs" style="justify-content:flex-start; padding-left:0;">
+        <button class="tab-btn active" data-mtab="orders">Orders</button>
+        <button class="tab-btn" data-mtab="reviews">Reviews</button>
+      </div>
+      <div id="mtab-orders"></div>
+      <div id="mtab-reviews" class="hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart FAB -->
+<button class="cart-fab hidden" id="cartFab" onclick="openCart()">
+  🧺 Cart <span class="badge" id="cartCount">0</span>
+</button>
+
+<!-- Cart Drawer -->
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Basket</h3>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <h3>Complete your order</h3>
+    <div class="sub">We'll confirm with you over WhatsApp.</div>
+    <div class="field"><label>Your name</label><input id="ckName" type="text" placeholder="e.g. Priya Sharma" /></div>
+    <div class="field"><label>WhatsApp number</label><input id="ckPhone" type="tel" placeholder="10-digit mobile number" /></div>
+    <div class="field"><label>Delivery address</label><textarea id="ckAddress" placeholder="House no, street, city, pincode"></textarea></div>
+    <div class="field"><label>Notes for the maker (optional)</label><textarea id="ckNote" placeholder="Any color preference, occasion, message card text..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('checkoutModal')">Cancel</button>
+      <button class="btn btn-whatsapp" onclick="submitOrder()">Send order on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- Review Modal -->
+<div class="modal" id="reviewModal">
+  <div class="modal-box">
+    <h3>Rate your order</h3>
+    <div class="sub" id="reviewOrderLabel"></div>
+    <div class="field">
+      <label>Your rating</label>
+      <div class="star-pick" id="starPick">
+        <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+      </div>
+    </div>
+    <div class="field"><label>Your review</label><textarea id="reviewText" placeholder="Tell others how it turned out..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('reviewModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitReview()">Post review</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom bouquet modal -->
+<div class="modal" id="customModal">
+  <div class="modal-box">
+    <h3>Custom Bouquet</h3>
+    <div class="sub">Tell us your dream bouquet and we'll quote you a price on WhatsApp.</div>
+    <div class="field"><label>Describe what you'd like</label><textarea id="customDesc" placeholder="Flowers, colors, size, occasion..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('customModal')">Cancel</button>
+      <button class="btn btn-whatsapp" onclick="sendCustomRequest()">Ask on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const PHONE = "919441051088";
+const CATEGORIES = [
+  { id:'single', name:'Single Flowers', desc:'One handmade stem, perfect for a small gesture.' },
+  { id:'wrapped', name:'Wrapped Bouquet', desc:'A single flower, beautifully wrapped with a ribbon bow.' },
+  { id:'bouquets', name:'Bouquets', desc:'Multi-flower bouquets for every occasion.' },
+  { id:'card', name:'Flower on Card', desc:'A handmade flower mounted on a printed greeting card.' },
+];
+const PRODUCTS = {
+  single: [
+    {name:'Rose', icon:'🌹', price:80},
+    {name:'Tulip', icon:'🌷', price:90},
+    {name:'Lily', icon:'🌸', price:120},
+    {name:'Sunflower', icon:'🌻', price:150},
+    {name:'Gerbera', icon:'🌼', price:150},
+  ],
+  wrapped: [
+    {name:'Rose Bouquet', icon:'🌹', price:140},
+    {name:'Tulip Bouquet', icon:'🌷', price:160},
+    {name:'Lily Bouquet', icon:'🌸', price:170},
+    {name:'Sunflower Bouquet', icon:'🌻', price:190},
+    {name:'Gerbera Bouquet', icon:'🌼', price:190},
+  ],
+  bouquets: [
+    {name:'2 Flowers Bouquet', icon:'💐', price:250},
+    {name:'3 Flowers Bouquet', icon:'💐', price:350},
+    {name:'5 Flowers Bouquet', icon:'💐', price:500},
+    {name:'7 Flowers Bouquet', icon:'💐', price:700},
+    {name:'9 Flowers Bouquet', icon:'💐', price:900},
+    {name:'11 Flowers Bouquet', icon:'💐', price:1100},
+    {name:'15 Flowers Bouquet', icon:'💐', price:1600},
+  ],
+  card: [
+    {name:'Rose on Card', icon:'🌹', price:170},
+    {name:'Tulip on Card', icon:'🌷', price:190},
+    {name:'Lily on Card', icon:'🌸', price:200},
+    {name:'Sunflower on Card', icon:'🌻', price:230},
+    {name:'Gerbera on Card', icon:'🌼', price:250},
+  ],
+};
+const STATUS_STEPS = ['Pending','Confirmed','Crafting','Ready','Delivered'];
+const STATUS_CLASS = {Pending:'pending',Confirmed:'confirmed',Crafting:'crafting',Ready:'ready',Delivered:'delivered'};
+
+/* ================= STATE ================= */
+let state = {
+  cart: [],          // {name, icon, price, qty, category}
+  category: 'single',
+  orders: [],         // shared
+  reviews: [],        // shared
+  myPhone: '',
+  myName: '',
+  isMaker: false,
+  currentReviewOrderId: null,
+  starValue: 0,
+};
+
+/* ================= STORAGE HELPERS ================= */
+async function loadShared(key, fallback){
+  try{
+    const res = await window.storage.get(key, true);
+    return res ? JSON.parse(res.value) : fallback;
+  }catch(e){ return fallback; }
+}
+async function saveShared(key, value){
+  try{ await window.storage.set(key, JSON.stringify(value), true); }catch(e){ console.error('save failed', e); }
+}
+async function loadPersonal(key, fallback){
+  try{
+    const res = await window.storage.get(key, false);
+    return res ? res.value : fallback;
+  }catch(e){ return fallback; }
+}
+async function savePersonal(key, value){
+  try{ await window.storage.set(key, value, false); }catch(e){ console.error('save failed', e); }
+}
+
+/* ================= INIT ================= */
+async function init(){
+  spawnPetals();
+  state.orders = await loadShared('orders', []);
+  state.reviews = await loadShared('reviews', []);
+  state.myPhone = await loadPersonal('my-phone', '');
+  state.myName = await loadPersonal('my-name', '');
+
+  renderCatNav();
+  renderProducts();
+  renderCart();
+  wireTabs();
+  wireStarPick();
+}
+init();
+
+function spawnPetals(){
+  const hero = document.getElementById('heroSection');
+  const emojis = ['🌸','🌷','🌹','✿'];
+  for(let i=0;i<7;i++){
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = emojis[i % emojis.length];
+    p.style.left = (Math.random()*90+2) + '%';
+    p.style.animationDuration = (6 + Math.random()*5) + 's';
+    p.style.animationDelay = (Math.random()*5) + 's';
+    p.style.fontSize = (14 + Math.random()*14) + 'px';
+    hero.appendChild(p);
+  }
+}
+
+function scrollToTabs(){
+  document.getElementById('mainTabs').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ================= VIEW SWITCH ================= */
+document.getElementById('btnCustomerView').onclick = () => switchMainView('customer');
+document.getElementById('btnMakerView').onclick = () => switchMainView('maker');
+function switchMainView(v){
+  document.getElementById('btnCustomerView').classList.toggle('active', v==='customer');
+  document.getElementById('btnMakerView').classList.toggle('active', v==='maker');
+  document.getElementById('customerView').classList.toggle('hidden', v!=='customer');
+  document.getElementById('makerView').classList.toggle('hidden', v!=='maker');
+  document.getElementById('cartFab').classList.toggle('hidden', v!=='customer' || state.cart.length===0);
+  if(v==='maker') renderMakerGate();
+}
+
+/* ================= TABS (customer) ================= */
+function wireTabs(){
+  document.querySelectorAll('#mainTabs .tab-btn').forEach(btn=>{
+    btn.onclick = () => {
+      document.querySelectorAll('#mainTabs .tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = btn.dataset.tab;
+      ['shop','orders','reviews'].forEach(name=>{
+        document.getElementById('tab-'+name).classList.toggle('hidden', name!==t);
+      });
+      if(t==='orders') renderOrders();
+      if(t==='reviews') renderReviews();
+    };
+  });
+}
+
+/* ================= SHOP ================= */
+function renderCatNav(){
+  const nav = document.getElementById('catNav');
+  nav.innerHTML = '';
+  CATEGORIES.forEach(c=>{
+    const chip = document.createElement('button');
+    chip.className = 'cat-chip' + (c.id===state.category ? ' active' : '');
+    chip.textContent = c.name;
+    chip.onclick = () => { state.category = c.id; renderCatNav(); renderProducts(); };
+    nav.appendChild(chip);
+  });
+}
+
+function renderProducts(){
+  const cat = CATEGORIES.find(c=>c.id===state.category);
+  document.getElementById('catTitle').textContent = cat.name;
+  document.getElementById('catDesc').textContent = cat.desc;
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  PRODUCTS[state.category].forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    const inCart = state.cart.find(i=>i.name===p.name && i.category===state.category);
+    card.innerHTML = `
+      <span class="flower">${p.icon}</span>
+      <div class="name">${p.name}</div>
+      <div class="price">₹${p.price}</div>
+      ${ inCart ?
+        `<div class="qty-row">
+           <button onclick="changeQty('${p.name}','${state.category}',-1)">−</button>
+           <span>${inCart.qty}</span>
+           <button onclick="changeQty('${p.name}','${state.category}',1)">+</button>
+         </div>`
+        : `<button class="addbtn" onclick="addToCart('${p.name}','${state.category}')">Add to Basket</button>`
+      }
+    `;
+    grid.appendChild(card);
+  });
+  if(state.category === 'bouquets'){
+    const custom = document.createElement('div');
+    custom.className = 'card custom-card';
+    custom.innerHTML = `
+      <span class="flower">✨</span>
+      <div class="name">Custom Bouquet</div>
+      <div class="price">Any design</div>
+      <button class="addbtn" onclick="openModal('customModal')">Ask for a quote</button>
+    `;
+    grid.appendChild(custom);
+  }
+}
+
+function addToCart(name, category){
+  const p = PRODUCTS[category].find(x=>x.name===name);
+  state.cart.push({name:p.name, icon:p.icon, price:p.price, qty:1, category});
+  renderProducts(); renderCart();
+}
+function changeQty(name, category, delta){
+  const item = state.cart.find(i=>i.name===name && i.category===category);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) state.cart = state.cart.filter(i=>i!==item);
+  renderProducts(); renderCart();
+}
+function removeFromCart(name, category){
+  state.cart = state.cart.filter(i=>!(i.name===name && i.category===category));
+  renderProducts(); renderCart();
+}
+function cartTotal(){ return state.cart.reduce((s,i)=>s+i.price*i.qty,0); }
+function cartCount(){ return state.cart.reduce((s,i)=>s+i.qty,0); }
+
+function renderCart(){
+  const fab = document.getElementById('cartFab');
+  fab.classList.toggle('hidden', state.cart.length===0);
+  document.getElementById('cartCount').textContent = cartCount();
+
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if(state.cart.length===0){
+    body.innerHTML = `<div class="empty-note">Your basket is empty.<br/>Add a few handmade blooms 🌸</div>`;
+    foot.innerHTML = '';
+    return;
+  }
+  body.innerHTML = state.cart.map(i=>`
+    <div class="cart-item">
+      <span class="fl">${i.icon}</span>
+      <div class="info">
+        <div class="n">${i.name} × ${i.qty}</div>
+        <div class="p">₹${i.price * i.qty}</div>
+      </div>
+      <button class="rm" onclick="removeFromCart('${i.name}','${i.category}')">Remove</button>
+    </div>
+  `).join('');
+  foot.innerHTML = `
+    <div class="total-row"><span>Total</span><span>₹${cartTotal()}</span></div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="openCheckoutFlow()">Checkout</button>
+  `;
+}
+
+function openCart(){ document.getElementById('cartOverlay').classList.add('show'); document.getElementById('cartDrawer').classList.add('show'); }
+function closeCart(){ document.getElementById('cartOverlay').classList.remove('show'); document.getElementById('cartDrawer').classList.remove('show'); }
+
+function openCheckoutFlow(){
+  closeCart();
+  document.getElementById('ckName').value = state.myName || '';
+  document.getElementById('ckPhone').value = state.myPhone || '';
+  openModal('checkoutModal');
+}
+
+/* ================= MODALS ================= */
+function openModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+
+/* ================= CHECKOUT / ORDER ================= */
+async function submitOrder(){
+  const name = document.getElementById('ckName').value.trim();
+  const phone = document.getElementById('ckPhone').value.trim();
+  const address = document.getElementById('ckAddress').value.trim();
+  const note = document.getElementById('ckNote').value.trim();
+
+  if(!name || !phone || !address){
+    alert('Please fill in your name, WhatsApp number and address.');
+    return;
+  }
+
+  const order = {
+    id: 'NA' + Date.now().toString().slice(-8),
+    customerName: name,
+    phone: phone,
+    address: address,
+    note: note,
+    items: state.cart.map(i=>({name:i.name, price:i.price, qty:i.qty})),
+    total: cartTotal(),
+    status: 'Pending',
+    paymentStatus: 'Unpaid',
+    createdAt: new Date().toISOString(),
+  };
+
+  state.orders.unshift(order);
+  await saveShared('orders', state.orders);
+  state.myPhone = phone; state.myName = name;
+  await savePersonal('my-phone', phone);
+  await savePersonal('my-name', name);
+
+  const lines = order.items.map(i=>`• ${i.name} × ${i.qty} — ₹${i.price*i.qty}`).join('%0A');
+  const msg = `Hi Neel Amru! I'd like to place an order (Ref: ${order.id})%0A%0A${lines}%0A%0ATotal: ₹${order.total}%0A%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}${note ? '%0ANote: '+encodeURIComponent(note) : ''}`;
+  window.open(`https://wa.me/${PHONE}?text=${msg}`, '_blank');
+
+  state.cart = [];
+  renderCart(); renderProducts();
+  closeModal('checkoutModal');
+  document.querySelectorAll('#mainTabs .tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('#mainTabs .tab-btn[data-tab="orders"]').classList.add('active');
+  document.getElementById('tab-shop').classList.add('hidden');
+  document.getElementById('tab-reviews').classList.add('hidden');
+  document.getElementById('tab-orders').classList.remove('hidden');
+  renderOrders();
+}
+
+function sendCustomRequest(){
+  const desc = document.getElementById('customDesc').value.trim();
+  if(!desc){ alert('Please describe what you would like.'); return; }
+  const msg = `Hi Neel Amru! I'd like a custom bouquet quote.%0A%0A${encodeURIComponent(desc)}`;
+  window.open(`https://wa.me/${PHONE}?text=${msg}`, '_blank');
+  closeModal('customModal');
+  document.getElementById('customDesc').value = '';
+}
+
+/* ================= MY ORDERS ================= */
+function renderOrders(){
+  const wrap = document.getElementById('ordersWrap');
+  const mine = state.orders.filter(o=>o.phone === state.myPhone && state.myPhone);
+  if(!state.myPhone || mine.length===0){
+    wrap.innerHTML = `<div class="empty-note">No orders yet.<br/>Place an order from the Shop tab to see it tracked here.</div>`;
+    return;
+  }
+  wrap.innerHTML = mine.map(o=>orderCardHTML(o)).join('');
+}
+
+function orderCardHTML(o){
+  const stepIndex = STATUS_STEPS.indexOf(o.status);
+  const dateStr = new Date(o.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const hasReview = state.reviews.some(r=>r.orderId===o.id);
+  return `
+    <div class="order-card">
+      <div class="order-top">
+        <div>
+          <div class="order-id">Order ${o.id}</div>
+          <div class="order-date">${dateStr}</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <span class="badge badge-${STATUS_CLASS[o.status]}">${o.status}</span>
+          <span class="badge badge-${o.paymentStatus.toLowerCase()}">${o.paymentStatus}</span>
+        </div>
+      </div>
+      <div class="timeline">
+        ${STATUS_STEPS.map((s,idx)=>`
+          <div class="tl-step ${idx<=stepIndex ? 'done':''}">
+            <div class="dot"></div>
+            <div class="lbl">${s}</div>
+          </div>`).join('')}
+      </div>
+      <div class="order-items">
+        ${o.items.map(i=>`${i.name} × ${i.qty} — ₹${i.price*i.qty}`).join('<br/>')}
+      </div>
+      <div class="order-bottom">
+        <div class="order-total">₹${o.total}</div>
+        ${o.status==='Delivered' && !hasReview ? `<button class="mini-btn" onclick="openReviewFor('${o.id}')">Leave a review</button>` : (hasReview ? `<span style="font-size:11.5px; color:var(--ink-soft);">Review posted ✓</span>` : '')}
+      </div>
+    </div>
+  `;
+}
+
+/* ================= REVIEWS ================= */
+function wireStarPick(){
+  document.querySelectorAll('#starPick span').forEach(s=>{
+    s.onclick = () => {
+      state.starValue = parseInt(s.dataset.v);
+      document.querySelectorAll('#starPick span').forEach(x=>{
+        x.classList.toggle('on', parseInt(x.dataset.v) <= state.starValue);
+      });
+    };
+  });
+}
+function openReviewFor(orderId){
+  state.currentReviewOrderId = orderId;
+  state.starValue = 5;
+  document.querySelectorAll('#starPick span').forEach(x=>x.classList.toggle('on', parseInt(x.dataset.v)<=5));
+  document.getElementById('reviewText').value = '';
+  const o = state.orders.find(x=>x.id===orderId);
+  document.getElementById('reviewOrderLabel').textContent = o ? `Order ${o.id} — ${o.items.map(i=>i.name).join(', ')}` : '';
+  openModal('reviewModal');
+}
+async function submitReview(){
+  const text = document.getElementById('reviewText').value.trim();
+  if(!text){ alert('Please write a short review.'); return; }
+  const o = state.orders.find(x=>x.id===state.currentReviewOrderId);
+  const review = {
+    id: 'RV' + Date.now().toString().slice(-8),
+    orderId: state.currentReviewOrderId,
+    customerName: o ? o.customerName : state.myName,
+    rating: state.starValue,
+    text,
+    createdAt: new Date().toISOString(),
+  };
+  state.reviews.unshift(review);
+  await saveShared('reviews', state.reviews);
+  closeModal('reviewModal');
+  renderOrders();
+}
+
+function renderReviews(){
+  const wrap = document.getElementById('reviewsWrap');
+  if(state.reviews.length===0){
+    wrap.innerHTML = `<div class="empty-note">No reviews yet. Be the first to share your experience!</div>`;
+    return;
+  }
+  const avg = (state.reviews.reduce((s,r)=>s+r.rating,0)/state.reviews.length).toFixed(1);
+  wrap.innerHTML = `
+    <div class="review-summary">
+      <div class="big">${avg}</div>
+      <div>
+        <div class="stars">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</div>
+        <div style="font-size:12px; color:var(--ink-soft);">${state.reviews.length} review${state.reviews.length>1?'s':''}</div>
+      </div>
+    </div>
+    ${state.reviews.map(r=>`
+      <div class="review-card">
+        <div class="top">
+          <span class="name">${r.customerName}</span>
+          <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+        </div>
+        <div class="text">${escapeHTML(r.text)}</div>
+        <div class="meta">${new Date(r.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
+      </div>
+    `).join('')}
+  `;
+}
+function escapeHTML(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+/* ================= MAKER VIEW ================= */
+const MAKER_PIN = '1234';
+function renderMakerGate(){
+  const gateWrap = document.getElementById('pinGateWrap');
+  const dash = document.getElementById('makerDashboard');
+  if(state.isMaker){
+    gateWrap.classList.add('hidden');
+    dash.classList.remove('hidden');
+    renderMakerDashboard();
+    return;
+  }
+  dash.classList.add('hidden');
+  gateWrap.classList.remove('hidden');
+  gateWrap.innerHTML = `
+    <div class="pin-gate">
+      <h3>Flower Maker Login</h3>
+      <p style="color:var(--ink-soft); font-size:13px; margin:8px 0 20px;">Enter your maker PIN to view and manage orders.</p>
+      <div class="field"><input id="pinInput" type="password" maxlength="4" placeholder="••••" /></div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="checkPin()">Enter</button>
+      <p style="color:var(--ink-soft); font-size:11px; margin-top:14px;">Demo PIN: 1234</p>
+    </div>
+  `;
+}
+function checkPin(){
+  const val = document.getElementById('pinInput').value;
+  if(val === MAKER_PIN){ state.isMaker = true; renderMakerGate(); }
+  else alert('Incorrect PIN, please try again.');
+}
+
+function renderMakerDashboard(){
+  const total = state.orders.length;
+  const pending = state.orders.filter(o=>o.status==='Pending').length;
+  const revenue = state.orders.filter(o=>o.paymentStatus==='Paid').reduce((s,o)=>s+o.total,0);
+  const avgRating = state.reviews.length ? (state.reviews.reduce((s,r)=>s+r.rating,0)/state.reviews.length).toFixed(1) : '—';
+
+  document.getElementById('statRow').innerHTML = `
+    <div class="stat-card"><div class="num">${total}</div><div class="lbl">Total Orders</div></div>
+    <div class="stat-card"><div class="num">${pending}</div><div class="lbl">Pending</div></div>
+    <div class="stat-card"><div class="num">₹${revenue}</div><div class="lbl">Revenue (Paid)</div></div>
+    <div class="stat-card"><div class="num">${avgRating}</div><div class="lbl">Avg. Rating</div></div>
+  `;
+
+  document.querySelectorAll('[data-mtab]').forEach(btn=>{
+    btn.onclick = () => {
+      document.querySelectorAll('[data-mtab]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = btn.dataset.mtab;
+      document.getElementById('mtab-orders').classList.toggle('hidden', t!=='orders');
+      document.getElementById('mtab-reviews').classList.toggle('hidden', t!=='reviews');
+    };
+  });
+
+  renderMakerOrders();
+  renderMakerReviews();
+}
+
+function renderMakerOrders(){
+  const wrap = document.getElementById('mtab-orders');
+  if(state.orders.length===0){
+    wrap.innerHTML = `<div class="maker-empty">No orders yet. New WhatsApp orders will appear here.</div>`;
+    return;
+  }
+  wrap.innerHTML = state.orders.map(o=>{
+    const dateStr = new Date(o.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    return `
+    <div class="maker-order">
+      <div class="head">
+        <div>
+          <div class="cust">${o.customerName} · ₹${o.total}</div>
+          <div class="contact">${o.phone} · ${dateStr} · Ref ${o.id}</div>
+          <div class="contact">${o.address}</div>
+          ${o.note ? `<div class="contact">Note: ${escapeHTML(o.note)}</div>` : ''}
+        </div>
+        <span class="badge badge-${STATUS_CLASS[o.status]}">${o.status}</span>
+      </div>
+      <div class="order-items">${o.items.map(i=>`${i.name} × ${i.qty} — ₹${i.price*i.qty}`).join('<br/>')}</div>
+      <div class="maker-controls">
+        <select onchange="updateOrderStatus('${o.id}', this.value)">
+          ${STATUS_STEPS.map(s=>`<option value="${s}" ${s===o.status?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <button class="pay-toggle ${o.paymentStatus.toLowerCase()}" onclick="togglePayment('${o.id}')">${o.paymentStatus==='Paid' ? '✓ Paid' : 'Mark as Paid'}</button>
+        <a class="mini-btn" href="https://wa.me/91${o.phone.replace(/\D/g,'').slice(-10)}" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function updateOrderStatus(id, status){
+  const o = state.orders.find(x=>x.id===id);
+  if(o){ o.status = status; await saveShared('orders', state.orders); renderMakerDashboard(); }
+}
+async function togglePayment(id){
+  const o = state.orders.find(x=>x.id===id);
+  if(o){ o.paymentStatus = o.paymentStatus==='Paid' ? 'Unpaid' : 'Paid'; await saveShared('orders', state.orders); renderMakerDashboard(); }
+}
+
+function renderMakerReviews(){
+  const wrap = document.getElementById('mtab-reviews');
+  if(state.reviews.length===0){
+    wrap.innerHTML = `<div class="maker-empty">No reviews yet.</div>`;
+    return;
+  }
+  wrap.innerHTML = state.reviews.map(r=>`
+    <div class="review-card">
+      <div class="top">
+        <span class="name">${r.customerName}</span>
+        <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+      </div>
+      <div class="text">${escapeHTML(r.text)}</div>
+      <div class="meta">Order ${r.orderId} · ${new Date(r.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
