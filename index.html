@@ -505,21 +505,18 @@ let state = {
 /* ================= STORAGE HELPERS ================= */
 async function loadShared(key, fallback){
   try{
-    const res = await window.storage.get(key, true);
-    return res ? JSON.parse(res.value) : fallback;
+    const v = localStorage.getItem('shared-'+key);
+    return v ? JSON.parse(v) : fallback;
   }catch(e){ return fallback; }
 }
 async function saveShared(key, value){
-  try{ await window.storage.set(key, JSON.stringify(value), true); }catch(e){ console.error('save failed', e); }
+  try{ localStorage.setItem('shared-'+key, JSON.stringify(value)); }catch(e){}
 }
 async function loadPersonal(key, fallback){
-  try{
-    const res = await window.storage.get(key, false);
-    return res ? res.value : fallback;
-  }catch(e){ return fallback; }
+  try{ return localStorage.getItem('my-'+key) || fallback; }catch(e){ return fallback; }
 }
 async function savePersonal(key, value){
-  try{ await window.storage.set(key, value, false); }catch(e){ console.error('save failed', e); }
+  try{ localStorage.setItem('my-'+key, value); }catch(e){}
 }
 
 /* ================= INIT ================= */
@@ -677,8 +674,14 @@ function renderCart(){
       <button class="rm" onclick="removeFromCart('${i.name}','${i.category}')">Remove</button>
     </div>
   `).join('');
+  const sub = cartTotal();
+  const delivery = sub >= 500 ? 0 : 40;
+  const grand = sub + delivery;
   foot.innerHTML = `
-    <div class="total-row"><span>Total</span><span>₹${cartTotal()}</span></div>
+    <div class="total-row" style="font-size:14px; font-weight:500;"><span>Subtotal</span><span>₹${sub}</span></div>
+    <div class="total-row" style="font-size:14px; font-weight:500;"><span>Delivery</span><span>${delivery===0 ? 'FREE 🎉' : '₹'+delivery}</span></div>
+    <div class="total-row"><span>Grand Total</span><span>₹${grand}</span></div>
+    <div style="font-size:11px; color:var(--ink-soft); text-align:center; margin-bottom:10px;">Free delivery on orders above ₹500</div>
     <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="openCheckoutFlow()">Checkout</button>
   `;
 }
